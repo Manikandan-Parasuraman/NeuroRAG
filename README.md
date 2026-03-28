@@ -1,5 +1,9 @@
 # NeuroRAG
 
+![Build Status](https://img.shields.io/badge/build-passing-brightgreen)
+![License](https://img.shields.io/badge/license-MIT-blue)
+![Python Version](https://img.shields.io/badge/python-3.9%2B-blue)
+
 ## Project Overview
 NeuroRAG is a Retrieval-Augmented Generation (RAG) system designed to combine the power of large language models (LLMs) with efficient retrieval mechanisms. It leverages ChromaDB for vector similarity searches, integrates the Ollama free model for natural language processing, and is fully containerized using Docker for scalable deployments.
 
@@ -75,6 +79,36 @@ NeuroRAG/
 - **ChromaDB Integration**: Efficient vector similarity search.
 - **Ollama Model**: Lightweight and free LLM for text generation.
 - **Scalable Architecture**: Microservices-based design with Docker support.
+
+---
+
+## Libraries and Tools Used
+
+### Programming Language
+- **Python 3.9+**: The core language used for development.
+
+### Frameworks and Libraries
+- **FastAPI**: For building the RESTful API.
+- **Uvicorn**: ASGI server for running the FastAPI application.
+- **ChromaDB**: Vector database for similarity search.
+- **Transformers**: Hugging Face library for NLP tasks.
+- **Sentence-Transformers**: For document reranking and embeddings.
+- **Rank-BM25**: BM25 algorithm for keyword-based search.
+- **Redis**: Caching layer for improved performance.
+- **Python-JOSE**: For JSON Web Token (JWT) handling.
+- **Passlib**: For password hashing.
+- **Scikit-learn**: For additional machine learning utilities.
+
+### Tools
+- **Docker**: Containerization of the application.
+- **Docker Compose**: Orchestration of multi-container setups.
+- **Prometheus and Grafana**: For monitoring and visualization (optional).
+- **Curl**: For testing API endpoints.
+
+### Development Tools
+- **VS Code**: Recommended IDE for development.
+- **Git**: Version control system.
+- **Pytest**: For testing the application.
 
 ---
 
