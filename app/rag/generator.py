@@ -1,22 +1,22 @@
-from transformers import pipeline
-import logging
+import requests
 
-_llm = None
+OLLAMA_API_URL = "http://localhost:11434/api/generate"
+
 
 def _get_llm():
-    global _llm
-    if _llm is None:
-        try:
-            _llm = pipeline("text2text-generation", model="google/flan-t5-base")
-        except Exception as e:
-            logging.warning("LLM pipeline init failed: %s", e)
-            _llm = None
-    return _llm
+    return True  # Placeholder to indicate Ollama is used
 
 
 def generate(context, question):
     prompt = f"Answer only from context: {context} Question: {question}"
-    llm = _get_llm()
-    if llm is None:
+    try:
+        response = requests.post(
+            OLLAMA_API_URL,
+            json={"model": "free", "prompt": prompt},
+            timeout=10
+        )
+        response.raise_for_status()
+        return response.json().get("output", "[No response from Ollama]")
+    except Exception as e:
+        logging.warning("Ollama request failed: %s", e)
         return "[LLM not available in this environment]"
-    return llm(prompt, max_length=256)[0]['generated_text']

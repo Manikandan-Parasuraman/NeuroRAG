@@ -11,6 +11,8 @@ def build_bm25(docs):
 
 
 def bm25_search(query, k=3):
+    if bm25 is None:
+        return []
     scores = bm25.get_scores(query.split())
     ranked = sorted(enumerate(scores), key=lambda x: x[1], reverse=True)
     return [" ".join(corpus[i]) for i,_ in ranked[:k]]
