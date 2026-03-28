@@ -1,0 +1,12 @@
+fastapi
+uvicorn
+chromadb
+sentence-transformers
+transformers
+torch
+pypdf
+rank-bm25
+scikit-learn
+redis
+python-jose
+passlib
